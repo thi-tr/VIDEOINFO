@@ -10,7 +10,7 @@ app.on('ready', ()=>{
     console.log("App is ready");
     const mainWindow = new BrowserWindow({
         height: 800,
-        wifht: 600,
+        width: 600,
         webPreferences:{
             nodeIntegration: true,
             contextIsolation: false,
@@ -20,7 +20,7 @@ app.on('ready', ()=>{
     remote.enable(mainWindow.webContents);
     mainWindow.loadURL(`file://${__dirname}/index.html`);
 });
-ipcMain.on("video.submit", (event, filePath)=>{
+ipcMain.on("video:submit", (event, filePath)=>{
     console.log("Processing video information for file: ", filePath);
     ffmpeg.ffprobe(filePath, (err, metadata)=>{
         if(err){
@@ -28,9 +28,9 @@ ipcMain.on("video.submit", (event, filePath)=>{
             event.reply("video:error", err);
             return;
         }
-        if(metada || metada.format){
+        if(!metadata || !metadata.format){
             console.log("Metadata error: ", metadata);
-            event.reply("video:error", 'Invlid metadata');
+            event.reply("video:error", 'Invalid metadata');
             return;
         }
         const duration = metadata.format.duration;

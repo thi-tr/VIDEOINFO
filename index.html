@@ -11,7 +11,7 @@
 <script>
     const { dialog } = require("@electron/remote");
     const { ipcRenderer } = require('electron');
-    //button to gt a video section
+    //Button to get a video section
     document.getElementById("selectFile").addEventListener("click", async ()=>{
         const result = await dialog.showOpenDialog(
             {
@@ -24,7 +24,7 @@
                 ]
             }
         );
-        if(result.canceled && result.filePaths.length >0){
+        if(!result.canceled && result.filePaths.length >0){
             const filePath = result.filePaths[0];
             ipcRenderer.send('video:submit', filePath);
             console.log("Selected File:", filePath);
@@ -33,7 +33,7 @@
     //Receiving Data
     ipcRenderer.on("video:durationAnalyzed", (event,duration)=>{
         document.getElementById("results").textContent=
-        `Video Duration: ${duration} section`;
+        `Thi Tran's Video was ${duration} seconds`;
     });
     ipcRenderer.on("video:error", (event, error)=>{
         document.getElementById("results").textContent=
